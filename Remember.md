@@ -100,19 +100,27 @@ Please update the setting and grant the required Shopify permission to manage ch
 
 # Why preview images are downloading in AVIF / WebP 
 
+
 Our app generates and sends the preview images in PNG format. However, Shopify automatically selects and delivers images in different formats, such as AVIF or WebP, depending on the browser and image characteristics. 
+
 
 We tested this and found that the preview image downloads in AVIF format when using Google Chrome, whereas it downloads in PNG format when using Firefox. 
 
-This behavior is related to Shopify's automatic image optimization and is not a result of our recent app updates.
-You can find more information in Shopify's official documentation under the Automatic image compression and format selection section: https://help.shopify.com/en/manual/online-store/images/theme-images
-A similar issue has also been reported in the Shopify Community: https://community.shopify.com/t/bug-line-item-uploaded-images-wrongly-downloading-as-avif/202568
 
-As an immediate workaround, you can access the Orders section within our app and download the original preview images directly in PNG format for both existing and new orders.
+This behavior is related to Shopify's automatic image optimization and is not a result of our recent app updates.
+You can find more information in Shopify's official documentation under the Automatic image compression and format selection section: https://help.shopify.com/en/manual/online-store/images/theme-images 
+
+A similar issue has also been reported in the Shopify Community: https://community.shopify.com/t/bug-line-item-uploaded-images-wrongly-downloading-as-avif/202568 
+
+
+As an immediate workaround, you can access the Orders section within our app and download the original preview images directly in PNG format for both existing and new orders. 
+
 
 For a permanent resolution, we recommend contacting Shopify Support regarding their automatic image format conversion. We understand how important it is for your team to process orders without interruptions, especially during this busy period.
 
+
 We hope these alternatives help your team continue processing orders smoothly.
+
 
 <img width="1690" height="798" alt="image" src="https://github.com/user-attachments/assets/263068f2-0791-4f41-b87b-84f15a9903a8" />
 
