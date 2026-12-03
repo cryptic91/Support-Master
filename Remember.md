@@ -76,3 +76,24 @@ Open the product page and run this command in the browser console:
 **Possible Causes:** Shopify theme, Meta Pixel configuration, or third-party tracking scripts.
 
 **Important:** Always test with Zepto enabled and blocked before determining the source of duplicate ATC events.
+
+
+--- 
+
+# Checkout price check feature 
+
+Following your recent reports about missing personalization charges, we've introduced a new security feature called Checkout Price Check.
+
+This feature checks personalized prices during checkout. If a customer or unauthorized user modifies the additional price, checkout will be prevented, and the customer will be asked to remove the item and add it again.
+
+We recommend enabling this feature under Settings > Functionality > Additional Pricing > Checkout Price Check.
+
+Please update the setting and grant the required Shopify permission to manage checkout rules.
+
+<img width="1099" height="586" alt="image" src="https://github.com/user-attachments/assets/5ef16684-5eed-4177-87e9-ae92d2292c18" />
+
+<img width="1181" height="827" alt="image" src="https://github.com/user-attachments/assets/e818666a-a257-4ea7-a02b-d849e1bf63bd" />
+
+
+--- 
+
