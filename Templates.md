@@ -751,6 +751,22 @@ Thank you for your patience and continued trust in us!
 
 ***
 
+***
+
+## AI assistant setup
+
+<details>
+     <summary>🟢</summary>
+
+Our AI Assistant can help you configure your products. You can also connect Product Personalizer to AI tools such as ChatGPT or Claude and configure products using natural-language prompts.
+
+For more information, please see these guides:
+
+AI Assistant: https://www.productpersonalizer.com/docs/ai-assistant-and-ai-allowance
+Connecting to ChatGPT or Claude: https://www.productpersonalizer.com/docs/connect-chatgpt-claude-mcp
+
+</details>
+
 ## title
 
 <details>
