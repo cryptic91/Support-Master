@@ -1453,6 +1453,139 @@ Example product - https://gnomenbow.com/products/agenda-14-laptop-long-tote
 
 ---
 
+### Fix overlapping Qty, Price, and Add to Cart button in PPLR popup
+
+**Product:** https://giftana.com/products/customized-secret-santa-gift-box-with-bottle-pen-keychain
+
+**Reason/Update:** The PPLR popup's bottom bar was using floats/absolute positioning, causing the Qty input, price (`Rs. 1,049.00`), and Add to Cart button to overlap — this CSS converts `.pplr_ex_inner` to a clean flex row with `white-space: nowrap` on the price so all three elements display side by side without collision.
+
+<img width="1608" height="863" alt="image" src="https://github.com/user-attachments/assets/1b6cbff7-98b6-4f19-a88d-bd1c5950d78c" />
+
+Use this CSS in the theme's custom CSS. No jQuery is required.
+
+```css
+/* Main bottom bar container */
+.pplr_ex_button {
+  width: 100% !important;
+  float: none !important;
+  clear: both !important;
+  margin-top: 12px !important;
+  padding: 0 8px !important;
+  box-sizing: border-box !important;
+  overflow: visible !important;
+}
+
+/* Flex wrapper to align Qty, Price, and Button side-by-side */
+.pplr_ex_button .pplr_ex_inner {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 14px !important;
+  flex-wrap: nowrap !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 48px !important;
+  position: relative !important;
+  box-sizing: border-box !important;
+}
+
+/* Quantity wrapper */
+.pplr_ex_button .q_f {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  position: static !important;
+  float: none !important;
+  width: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  flex: 0 0 auto !important;
+}
+
+.pplr_ex_button .q_f label {
+  margin: 0 !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  white-space: nowrap !important;
+  line-height: 1 !important;
+}
+
+/* Quantity input box */
+.pplr_ex_button .q_fi {
+  width: 58px !important;
+  height: 38px !important;
+  padding: 4px 6px !important;
+  margin: 0 !important;
+  position: static !important;
+  float: none !important;
+  transform: none !important;
+  text-align: center !important;
+  box-sizing: border-box !important;
+  border: 1px solid #ccc !important;
+  border-radius: 4px !important;
+  background-color: #fff !important;
+}
+
+/* Price text */
+.pplr_ex_button .pplrcur {
+  position: static !important;
+  float: none !important;
+  display: inline-block !important;
+  width: auto !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  transform: none !important;
+  white-space: nowrap !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  flex: 0 0 auto !important;
+}
+
+/* Add to Cart button */
+.pplr_ex_button .p_a_t_c,
+.pplr_ex_button .ptc_button {
+  position: static !important;
+  float: none !important;
+  margin: 0 0 0 auto !important;
+  flex: 1 1 auto !important;
+  max-width: 260px !important;
+  min-width: 150px !important;
+  height: 42px !important;
+  padding: 0 20px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  white-space: nowrap !important;
+  box-sizing: border-box !important;
+}
+
+/* Close icon */
+.pplr_ex_button .p_r_c {
+  position: static !important;
+  float: none !important;
+  margin: 0 0 0 10px !important;
+  flex: 0 0 auto !important;
+}
+
+/* Responsive fallback for very small screens */
+@media (max-width: 480px) {
+  .pplr_ex_button .pplr_ex_inner {
+    flex-wrap: wrap !important;
+  }
+
+  .pplr_ex_button .p_a_t_c,
+  .pplr_ex_button .ptc_button {
+    max-width: 100% !important;
+    width: 100% !important;
+    margin-left: 0 !important;
+  }
+}
+``` 
+
+---
+
 ### Test
 
 ```jsx
