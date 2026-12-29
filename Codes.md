@@ -1586,6 +1586,30 @@ Use this CSS in the theme's custom CSS. No jQuery is required.
 
 ---
 
+### Prevent automatic zoom on text fields in iOS Safari
+
+Use the following CSS when the page automatically zooms in
+after focusing on a text field and remains zoomed in after
+closing the keyboard on iOS devices.
+
+```css
+@media screen and (max-width: 1024px) {
+    div.pplr-wrapper.pplr-text input.pplr_text,
+    div.pplr-wrapper.pplr-text textarea.pplr_text {
+        font-size: 16px !important;
+    }
+}
+```
+
+**Note:**
+- iOS Safari may automatically zoom in when the input font size is below 16px.
+- Works for both single-line and multiline text fields.
+- Only targets Zepto text fields on screens up to 1024px.
+- Does not disable manual pinch-to-zoom.
+- Add this code to the Custom CSS section.
+
+---
+
 ### Test
 
 ```jsx
