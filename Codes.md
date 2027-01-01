@@ -1612,7 +1612,8 @@ closing the keyboard on iOS devices.
 
 ### Adding Zepto Product Personalizer in Canvas theme
 
-[UploPlease add Zepto Product Personalizer to this Canvas theme using the complete Liquid code below.
+```js
+Please add Zepto Product Personalizer to this Canvas theme using the complete Liquid code below.
 Find the product’s add-to-cart form, usually written as {% form 'product', product %}, and insert the code inside it, after the variant selector and before the quantity selector or Add to cart button.
 Please use the actual product form, not the search or cart form. The product form may be in templates/product.liquid or another product-related file, rather than layout/theme.liquid.
 If an old Zepto placeholder div already exists in that location, please replace it with this code. Avoid duplicate personalizer containers and script loaders.
@@ -1815,7 +1816,8 @@ Here is the installation code:
     }
   }
 </script>
-{% endif %}ading Sidekick Full Prompt.txt…]()
+{% endif %}
+```
 
 
 ---
