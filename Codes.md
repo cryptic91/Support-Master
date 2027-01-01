@@ -1,4 +1,4 @@
-# Code
+[Sidekick Full Prompt.txt](https://github.com/user-attachments/files/37070559/Sidekick.Full.Prompt.txt)# Code
 
 Created by: MD Rakibul Islam Shanto
 Created time: December 10, 2024 2:32 PM
@@ -1607,6 +1607,216 @@ closing the keyboard on iOS devices.
 - Only targets Zepto text fields on screens up to 1024px.
 - Does not disable manual pinch-to-zoom.
 - Add this code to the Custom CSS section.
+
+---
+
+### Adding Zepto Product Personalizer in Canvas theme
+
+[UploPlease add Zepto Product Personalizer to this Canvas theme using the complete Liquid code below.
+Find the product’s add-to-cart form, usually written as {% form 'product', product %}, and insert the code inside it, after the variant selector and before the quantity selector or Add to cart button.
+Please use the actual product form, not the search or cart form. The product form may be in templates/product.liquid or another product-related file, rather than layout/theme.liquid.
+If an old Zepto placeholder div already exists in that location, please replace it with this code. Avoid duplicate personalizer containers and script loaders.
+Keep the supplied code’s functionality unchanged, and do not add a v version parameter to the canvas-script.php URL. Preserve the theme’s existing variant selection, quantity controls, Add to cart behavior, and unrelated customizations.
+Please check for errors and save the changes for preview without publishing the theme. Let me know where the code was added. If this placement isn’t possible, please explain before choosing another location.
+
+Here is the installation code:
+{% if product %}
+{% else %}
+{%- assign a_p = true -%}
+  {% for setting in section.settings -%}
+    {%- assign l_product = section.settings[setting] -%}
+    {% if l_product.variants and a_p %}
+      {%- assign product = l_product -%}
+      {%- assign a_p = false -%}
+    {% endif %}
+  {%- endfor -%}
+{% endif %}
+
+{% if product %}
+{% else %}
+  {%- assign product = block.settings.product -%}
+{% endif %}
+
+{% assign pplr_product = product %}
+{% assign pplr_product_handle = product.handle %}
+{% if pplr_product == pplr_product_handle %}
+  {% assign pplr_product = all_products[pplr_product_handle] %}
+{% endif %}
+
+{% assign pplr_ref_url = '' %}
+{% if pplr_product.metafields["$app:pplr"].cstmfy_ref.value != blank %}
+  {% assign pplr_ref_url = pplr_product.metafields["$app:pplr"].cstmfy_ref.value %}
+{% elsif pplr_product.metafields.customify['cstmfy_ref'] != blank %}
+  {% assign pplr_ref_url = pplr_product.metafields.customify['cstmfy_ref'] %}
+{% elsif pplr_product.metafields.z_product_personalizer['pplr_ref'] != blank %}
+  {% assign pplr_ref_url = pplr_product.metafields.z_product_personalizer['pplr_ref'] %}
+{% endif %}
+
+{% if pplr_ref_url != blank %}
+  <script type="text/javascript">
+    window.location = "{{ pplr_ref_url }}";
+  </script>
+{% endif %}
+
+{% assign pplr_req = '' %}
+{% if pplr_product.metafields["$app:pplr"].cstmfy_req.value != blank %}
+  {% assign pplr_req = pplr_product.metafields["$app:pplr"].cstmfy_req.value %}
+{% elsif pplr_product.metafields.customify['cstmfy_req'] != blank %}
+  {% assign pplr_req = pplr_product.metafields.customify['cstmfy_req'] %}
+{% elsif pplr_product.metafields.z_product_personalizer['pplr_req'] != blank %}
+  {% assign pplr_req = pplr_product.metafields.z_product_personalizer['pplr_req'] %}
+{% endif %}
+
+{% if pplr_req == '1' %}
+<style>
+  .pplr_add_to_cart { display: none !important; }
+</style>
+
+<div
+  id="pplr-{{ pplr_product.id }}"
+  data-id="{{ pplr_product.id }}"
+  class="product-personalizer"
+  data-handle="{{ pplr_product.handle }}"
+></div>
+
+<script type="text/javascript">
+  window.pplr_variant_product = [];
+
+  {% assign variant_product = shop.metafields.pplr['variant_product'] %}
+  {% assign vList = '' %}
+
+  {% for v_p in variant_product %}
+    {% assign v_p_size = v_p | size %}
+    {% if v_p_size == 2 %}
+      {% assign v_p_last = v_p.last %}
+      {% assign product_id = v_p_last | times: 1 %}
+      {% assign products_obj = collections.all.products | where: 'id', product_id %}
+      {% unless vList contains product_id %}
+        {% assign vList = vList | append: ',' | append: product_id %}
+        {% if products_obj[0] %}
+          {% assign product_obj = products_obj[0] %}
+        {% else %}
+          {% assign p_handle = v_p.first %}
+          {% assign product_obj = all_products[p_handle] %}
+        {% endif %}
+        {% for variant in product_obj.variants %}
+          window.pplr_variant_product["{{ variant.id }}"] = {
+            "id": "{{ variant.id }}",
+            "product_id": "{{ product_obj.id }}",
+            "price": "{{ variant.price }}",
+            "inventory_quantity": "{{ variant.inventory_quantity }}",
+            "inventory_policy": "{{ variant.inventory_policy }}",
+            "inventory_management": "{{ variant.inventory_management }}"
+          };
+        {% endfor %}
+      {% endunless %}
+    {% else %}
+      {% assign product_id = v_p | times: 1 %}
+      {% unless vList contains product_id %}
+        {% assign vList = vList | append: ',' | append: product_id %}
+        {% assign products_obj = collections.all.products | where: 'id', product_id %}
+        {% assign product_obj = products_obj[0] %}
+        {% for variant in product_obj.variants %}
+          window.pplr_variant_product["{{ variant.id }}"] = {
+            "id": "{{ variant.id }}",
+            "product_id": "{{ product_obj.id }}",
+            "price": "{{ variant.price }}",
+            "inventory_quantity": "{{ variant.inventory_quantity }}",
+            "inventory_policy": "{{ variant.inventory_policy }}",
+            "inventory_management": "{{ variant.inventory_management }}"
+          };
+        {% endfor %}
+      {% endunless %}
+    {% endif %}
+  {% endfor %}
+
+  {% if shop.metafields.pplr['variant_product'] %}
+    window.pplr_inv_product = [{{ vList | remove_first: "," }}];
+  {% endif %}
+
+  if (typeof product_personalizer == 'undefined') {
+    var product_personalizer = {% if pplr_product.metafields.customify != blank %}{{ pplr_product.metafields.customify | json }}{% elsif pplr_product.metafields.z_product_personalizer != blank %}{{ pplr_product.metafields.z_product_personalizer | json }}{% else %}{}{% endif %};
+  }
+
+  // Restore gate keys when only app-owned metafields are available.
+  if (product_personalizer && typeof product_personalizer == 'object') {
+    {% if pplr_req != blank %}
+      if (
+        product_personalizer['cstmfy_req'] == undefined ||
+        product_personalizer['cstmfy_req'] === ''
+      ) {
+        product_personalizer['cstmfy_req'] = {{ pplr_req | json }};
+      }
+    {% endif %}
+
+    {% if pplr_ref_url != blank %}
+      if (
+        product_personalizer['cstmfy_ref'] == undefined ||
+        product_personalizer['cstmfy_ref'] === ''
+      ) {
+        product_personalizer['cstmfy_ref'] = {{ pplr_ref_url | json }};
+      }
+    {% endif %}
+  }
+
+  if (typeof pplr_product == 'undefined') {
+    var pplr_product = {{ pplr_product | json }};
+  }
+
+  if (typeof pplr_shop_currency == 'undefined') {
+    var pplr_shop_currency = {{ shop.currency | json }};
+  }
+
+  if (typeof pplr_enabled_currencies_size == 'undefined') {
+    var pplr_enabled_currencies_size = {{ shop.enabled_currencies | size }};
+  }
+
+  if (typeof pplr_money_formate == 'undefined') {
+    var pplr_money_formate = {{ shop.money_format | json }};
+  }
+
+  if (typeof pplr_money_formate_with_currency == 'undefined') {
+    var pplr_money_formate_with_currency = {{ shop.money_with_currency_format | json }};
+  }
+
+  if (typeof pplr_script_loaded == "undefined") {
+    var pplr_script_loaded = true;
+
+    var loadScript_p = function(url, callback) {
+      var script = document.createElement("script");
+      script.type = "text/javascript";
+      script.setAttribute("defer", "defer");
+
+      if (script.readyState) {
+        script.onreadystatechange = function() {
+          if (
+            script.readyState == "loaded" ||
+            script.readyState == "complete"
+          ) {
+            script.onreadystatechange = null;
+            callback();
+          }
+        };
+      } else {
+        script.onload = function() {
+          callback();
+        };
+      }
+
+      script.src = url;
+      document.getElementsByTagName("head")[0].appendChild(script);
+    };
+
+    if (
+      product_personalizer['cstmfy_req'] > 0 ||
+      product_personalizer['pplr_req'] > 0
+    ) {
+      loadScript_p('//cdn-zeptoapps.com/product-personalizer/canvas-script.php?shop={{ shop.permanent_domain }}&prid={{ pplr_product.id }}{% unless request.locale.primary %}&locale={{ request.locale.iso_code }}{% endunless %}&kkr=tomato', function() {});
+    }
+  }
+</script>
+{% endif %}ading Sidekick Full Prompt.txt…]()
+
 
 ---
 
